@@ -23,7 +23,7 @@ function success(pos) {
   console.log(`Longitude: ${crd.longitude}`);
   console.log(`More or less ${crd.accuracy} meters.`);
   setCoordsArr(prev=>[...prev, {latitude: crd.latitude, longitude: crd.longitude, timestamp: timestamp}])
-  if (Number(latitudeInput) === Math.trunc(crd.latitude) && Number(longitudeInput) === Math.trunc(crd.longitude)) {
+  if (Number(latitudeInput) === crd.latitude && Number(longitudeInput) === crd.longitude) {
     console.log("Congratulations, you reached the target");
     setShowMsg(true)
   }
