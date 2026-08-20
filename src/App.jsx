@@ -4,15 +4,30 @@ import { useEffect } from 'react';
 
 function App() {
 
+
+const [coordsArr,setCoordsArr]=useState([]);
+const [latitudeInput, setLatitudeInput]=useState();
+const [longitudeInput, setLongitudeInput]=useState();
+const [showMsg, setShowMsg]=useState(false);
+
+
+  // useEffect(()=>{
+
+    
+  // },[])
+
+
   const options = {
   enableHighAccuracy: true,// setting to true may result in slower outpur or more power consuption
   timeout: 5000,// how much time after the device is allowed to take an order to return current position
   maximumAge: 0,// device cannot use a cached position and must return only the immediate current position
 };
-const [coordsArr,setCoordsArr]=useState([]);
-const [latitudeInput, setLatitudeInput]=useState();
-const [longitudeInput, setLongitudeInput]=useState();
-const [showMsg, setShowMsg]=useState(false);
+
+ async function result(crd){
+      const response=await fetch(`http://localhost:5000/lat/${crd.latitude}/lon/${crd.longitude}`);
+      const data=await response.json();
+      return data.name;
+  }
 
 function success(pos) {
   const crd = pos.coords;
@@ -22,12 +37,8 @@ function success(pos) {
   console.log(`Latitude: ${crd.latitude}`);
   console.log(`Longitude: ${crd.longitude}`);
   console.log(`More or less ${crd.accuracy} meters.`);
-  setCoordsArr(prev=>[...prev, {latitude: crd.latitude, longitude: crd.longitude, timestamp: timestamp}])
-  if (Number(latitudeInput) === crd.latitude && Number(longitudeInput) === crd.longitude) {
-    console.log("Congratulations, you reached the target");
-    setShowMsg(true)
-  }
-  
+ 
+  setCoordsArr(prev=>[...prev, {latitude: crd.latitude, longitude: crd.longitude, timestamp: timestamp, result: result(crd)}])
   
 }
 
@@ -62,6 +73,7 @@ function error(err) {
       <div key={item.timestamp} className='card'>
         <div>latitude: {item.latitude}</div>
         <div>longitude: {item.longitude}</div>
+        <div>location name: {item.result}</div>
       </div>
       )})}</div>
      
